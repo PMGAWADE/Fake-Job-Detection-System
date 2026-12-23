@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendation Service</title>
+    <style>
+        /* ====== GLOBAL STYLES ====== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 40px;
+            color: #0d47a1;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* ====== JOB LIST ====== */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+
+        li {
+            background: #fff;
+            margin-bottom: 25px;
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #2196f3;
+        }
+
+        li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            border-left-color: #0d47a1;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #0d47a1;
+            font-size: 1.5rem;
+        }
+
+        li p {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        li strong {
+            color: #1565c0;
+        }
+
+        /* ====== BUTTON STYLING ====== */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2196f3;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 768px) {
+            ul {
+                padding: 0 20px;
+            }
+
+            li {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Job Recommendation Service</h1>
+    <p>Here are some real job recommendations for you:</p>
+
+    {% if jobs %}
+        <ul>
+        {% for job in jobs %}
+            <li style="margin-bottom: 20px;">
+                <h2>{{ job.title }}</h2>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Company:</strong> {{ job.company_profile }}</p>
+                <p>{{ job.description[:300] }}...</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No recommendations available at the moment.</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="btn">← Back to Home</a>
+</body>
+</html>
